@@ -1,30 +1,181 @@
 {
+  "name": "OCEAN Tatkal Autofill",
+  "description": "An auto fill service to help booking train tickets by automating form filling in IRCTC website.",
+  "version": "2.0.6",
   "manifest_version": 3,
-  "name": "IRCTC Auto Booking",
-  "version": "1.0.0",
-  "description": "Powerful IRCTC train booking automation extension with auto-fill, auto-book, and scheduling features",
-  "permissions": [
-    "storage",
-    "alarms",
-    "activeTab",
-    "scripting",
-    "tabs"
-  ],
-  "host_permissions": [
-    "https://www.irctc.co.in/*"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "content_scripts": [
-    {
-      "matches": ["https://www.irctc.co.in/*"],
-      "js": ["content.js"],
-      "run_at": "document_start"
-    }
-  ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "IRCTC Auto Booking"
+    "default_title": "OCEAN TATKAL"
+  },
+  "icons": {
+    "16": "rail_128.png",
+    "32": "rail_128.png",
+    "48": "rail_128.png",
+    "128": "rail_128.png"
+  },
+  "background": {
+    "service_worker": "background_script.js"
+  },
+  "permissions": [
+    "debugger",
+    "scripting",
+    "tabs",
+    "storage",
+    "proxy",
+    "webRequest",
+    "webRequestAuthProvider",
+    "offscreen",
+    "alarms",
+    "webNavigation",
+    "declarativeNetRequest",
+    "https://iambts.in/api/app/login",
+    "https://oceantkex.com/api/app/fauth",
+    "https://api.verifyotp.xyz/generate-token"
+  ],
+  "host_permissions": [
+    "wss://api.verifyotp.xyz",
+    "https://www.irctc.co.in/*",
+    "https://683f-43-240-4-108.ngrok-free.app/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://iambts.in/*",
+    "https://chekavailbility.xyz/*",
+    "https://www.indianrail.gov.in/*",
+    
+    "<all_urls>"
+  ],
+  "content_scripts": [
+     {
+    "matches": ["https://www.irctc.co.in/nget/*"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "match_about_blank": true,
+    "js": [
+      "html2canvas.min.js",
+      "ad_blocker_cosmetic.js",
+      "content_script.js"
+    ]
+  },
+  {
+    "matches": ["https://www.irctc.co.in/eticket/*"],
+    "run_at": "document_idle",
+    "all_frames": false,
+    "js": ["html2canvas.min.js", "content_script_beta.js"]
+  },
+    {
+      "js": ["Payments/irctc_upi.js"],
+      "matches": ["https://www.irctcipay.com/pgui/jsp/*", "https://www.irctcipay.com/pgui/jsp/surchargePaymentPage.jsp"]
+    },
+    {
+      "js": ["Payments/irctc_dc.js"],
+      "matches": ["https://www.irctcipay.com/pgui/jsp/*"]
+    },
+    {
+      "js": ["Payments/PhonePeQR.js"],
+      "matches": ["https://mercury-t2.phonepe.com/*"]
+    },
+    {
+      "js": ["Payments/payu_upi.js"],
+      "matches": ["https://api.payu.in/*", "https://checkout.payu.in/*"]
+    },
+    {
+      "js": ["Payments/amazonpay_wallet.js"],
+      "matches": ["https://www.amazon.in/*", "https://www.amazon.in/pay-checkout/*"]
+    },
+
+      {
+  "js": ["Payments/sbi_netbanking.js", "Payments/otp_handler.js"],
+  "matches": ["https://retail.onlinesbi.sbi/*", "https://corp.onlinesbi.sbi/*", "https://merchant.onlinesbi.sbi/*"] 
+     },
+     
+
+     {
+      "js": ["Payments/hdfc_NB.js", "Payments/otp_handler.js"],
+      "matches": ["https://shopping.icicibank.com/*"]
+    },
+
+    {
+      "js": ["Payments/paytm_upi.js"],
+      "matches": ["https://secure.paytmpayments.com/*"]
+    },
+
+   {
+      "js": ["Payments/mobikwik_wallet.js", "Payments/otp_handler.js"],
+      "matches": ["https://walletapi.mobikwik.com/*"]
+    },
+    {
+  "js": ["Payments/razorpay_upi.js"],
+  "matches": [
+    "https://checkout.razorpay.com/*",
+    "https://checkout.razorpay.com/orders/*",
+    "https://checkout.razorpay.com/orders/order",
+    "https://api.razorpay.com/v1/checkout/public*" 
+  ],
+  "all_frames": true
+},
+    {
+      "js": [
+        "lib/service-worker.bundle.js",
+        "lib/index.bundle.js",
+        "lib/index.bundle ocr.js",
+        "Payments/hdfc_pay.js"
+      ],
+      "matches": ["https://hdfcbankpayments.hdfcbank.com/*"]
+    },
+    {
+      "js": ["Payments/kotak_dc.js"],
+      "matches": ["https://allpaypg.kotak.com/*", "https://allpaypg.kotak.com/ISGPay-Genius/request.action/*"],
+      "all_frames": true
+    },
+
+
+    {
+      "js": ["Payments/icici_dc.js"],
+      "matches": ["https://www4.ipg-online.com/*", "https://www4.ipg-online.com/connect/*"],
+      "all_frames": true
+    },
+
+
+
+
+    {
+      "js": ["Payments/secure_hdfc.js"],
+      "matches": [
+        "https://securehdfc-acs2ui-b1-indmum-mumsif.hdfcbank.com/*",
+        "*://*.hdfcbank.com/*",
+        "https://centinelapi.cardinalcommerce.com/*",
+        "https://www.cashfree.com/*"
+      ],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "animation.js",
+        "animation.css",
+        "offscreen.html",
+        "injector.js",
+        "otp_handler.js",
+        "html2canvas.min.js",
+        "screenshot_worker.js",
+        "firebase_sdk/firebase-app.js",
+        "firebase_sdk/firebase-database.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
   }
 }
+  
