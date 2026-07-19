@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "IRCTC Auto Booking",
+  "version": "1.0.0",
+  "description": "Powerful IRCTC train booking automation extension with auto-fill, auto-book, and scheduling features",
+  "permissions": [
+    "storage",
+    "alarms",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.irctc.co.in/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.irctc.co.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IRCTC Auto Booking"
+  }
+}
